@@ -59,6 +59,8 @@ Internal variables (`vars/debian-11.yml`): `freeipa_client_pkgs_required` and `f
 
 ### Notes
 
+> Ubuntu 26.04: the role selects the classic `sudo` (`sudo.ws`), because the default `sudo-rs` does not read the sudo rules of FreeIPA.
+>
 > The enrollment runs once: changing the domain, the server or the options has no effect on an enrolled host. Run `ipa-client-install --uninstall` first.
 >
 > The output of the enrollment is hidden because the command contains the password; errors are displayed, details are in `/var/log/ipaclient-install.log`. The password is visible in the process list of the host while the command runs.

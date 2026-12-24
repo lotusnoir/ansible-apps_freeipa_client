@@ -26,6 +26,21 @@
       until: __pkg_result is success
       when: ansible_facts.distribution_release != "bullseye"
 
+# sudo-rs, the default one, does not read the sudo rules of FreeIPA (no SSSD support)
+- name: "UBUNTU26 | Check which sudo is used"
+  ansible.builtin.command: readlink -f /usr/bin/sudo
+  register: __freeipa_client_sudo
+  changed_when: false
+  check_mode: false
+  when: ansible_facts.distribution_release == "resolute"
+
+- name: "UBUNTU26 | Use the classic sudo"
+  ansible.builtin.command: update-alternatives --set sudo /usr/bin/sudo.ws
+  changed_when: true
+  when:
+    - ansible_facts.distribution_release == "resolute"
+    - "'sudo.ws' not in __freeipa_client_sudo.stdout"
+
 - name: "Check for freeipa enrollment"
   ansible.builtin.stat:
     path: "/etc/ipa/default.conf"
