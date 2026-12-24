@@ -31,6 +31,29 @@ The packages are installed when `/usr/sbin/ipa-client-install` is missing. Debia
 | OracleLinux | 8, 9, 10 |
 | RedHat | 8, 9, 10 |
 
+## Benchmark
+
+Mean time spent in the role during its CI tests, in a container. The second run has nothing to change.
+
+| Distribution | First run | Second run | Tests |
+|--------------|----------:|-----------:|------:|
+| debian11 | 198.7 s | 6.4 s | 1 |
+| debian12 | 166.0 s | 4.7 s | 1 |
+| debian13 | 100.8 s | 1.6 s | 1 |
+| oraclelinux10 | 28.0 s | 1.6 s | 1 |
+| oraclelinux8 | 97.9 s | 3.6 s | 1 |
+| oraclelinux9 | 33.3 s | 1.6 s | 1 |
+| redhat10 | 44.7 s | 1.4 s | 1 |
+| redhat8 | 72.9 s | 2.8 s | 1 |
+| redhat9 | 92.7 s | 2.3 s | 1 |
+| rocky10 | 73.5 s | 1.3 s | 1 |
+| rocky8 | 94.6 s | 4.1 s | 1 |
+| rocky9 | 137.7 s | 4.3 s | 1 |
+| ubuntu22 | 161.6 s | 4.2 s | 1 |
+| ubuntu24 | 299.8 s | 6.2 s | 1 |
+| ubuntu26 | 298.1 s | 7.8 s | 1 |
+| **Mean** | **126.7 s** | **3.6 s** | 15 |
+
 ## Role variables
 
 See [variables](/defaults/main.yml) for the full list with raw defaults.
